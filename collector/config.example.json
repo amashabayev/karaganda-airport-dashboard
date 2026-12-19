@@ -1,0 +1,57 @@
+{
+  // Скопируйте этот файл в config.json и поправьте под себя. config.json не публикуется и не передаётся.
+  // Режим: "demo" — вымышленные данные; "odata" — 1С по OData; "excel" — файлы выгрузки из 1С.
+  "mode": "demo",
+
+  "outputDir": "..\\dashboard\\data",
+  "mappingFile": "mapping.json",
+  "historyDays": 35,
+  "forecastMonths": 7,
+
+  "odata": {
+    // Адрес публикации базы 1С: Бухгалтерия (выдаёт ИТ). Только внутренняя сеть.
+    "baseUrl": "http://1c-server/buh/odata/standard.odata",
+    // Зашифрованный логин/пароль пользователя «только чтение». Создаётся save-credential.ps1.
+    "credentialFile": "..\\secrets\\odata-credential.xml",
+    // Пути запросов. Подстановки: {from} {to} — период рейсов/грузов, {finFrom} — начало прошлого года, {today}.
+    // Имена объектов и реквизитов ниже — ПРИМЕР. Точные имена даст 1С-программист после этапа 2 (адаптация).
+    "queries": {
+      "flights": {
+        "enabled": false,
+        "path": "InformationRegister_РейсыАэропорта?$filter=Дата ge datetime'{from}' and Дата le datetime'{to}'",
+        "fields": { "date": "Дата", "time": "Время", "flight": "НомерРейса", "airline": "Авиакомпания", "dir": "Направление",
+                    "type": "ТипРейса", "route": "Маршрут", "aircraft": "ТипВС", "pax": "Пассажиров", "cargo_kg": "ГрузКг",
+                    "status": "Статус", "note": "Комментарий" }
+      },
+      "cargo": {
+        "enabled": true,
+        "path": "Document_ГрузоваяНакладная?$filter=Date ge datetime'{from}' and Date le datetime'{to}' and Posted eq true&$select=Date,Направление,ВесКг",
+        "fields": { "date": "Date", "dir": "Направление", "weight_kg": "ВесКг" }
+      },
+      "finance": {
+        "enabled": true,
+        "path": "InformationRegister_ОборотыПоСтатьямДляДашборда?$filter=Период ge datetime'{finFrom}' and Период lt datetime'{today}'",
+        "fields": { "date": "Период", "article": "Статья", "amount": "Сумма" }
+      }
+    }
+  },
+
+  "excel": {
+    // Общая папка, куда 1С каждый день сохраняет отчёты. Берётся самый свежий файл по маске.
+    "folder": "..\\samples",
+    "maxFileAgeHours": 30,
+    "csvDelimiter": ";",
+    // "utf-8" или "windows-1251" (1С часто сохраняет CSV в windows-1251)
+    "csvEncoding": "utf-8",
+    "files": {
+      "flights": { "enabled": true, "mask": "flights*.csv", "sheet": null,
+        "fields": { "date": "Дата", "time": "Время", "flight": "Рейс", "airline": "Авиакомпания", "dir": "Направление",
+                    "type": "Тип", "route": "Маршрут", "aircraft": "Борт", "pax": "Пассажиров", "cargo_kg": "Груз, кг",
+                    "status": "Статус", "note": "Примечание" } },
+      "cargo": { "enabled": true, "mask": "cargo*.csv", "sheet": null,
+        "fields": { "date": "Дата", "dir": "Направление", "weight_kg": "Вес, кг" } },
+      "finance": { "enabled": true, "mask": "finance*.csv", "sheet": null,
+        "fields": { "date": "Период", "article": "Статья", "amount": "Сумма" } }
+    }
+  }
+}

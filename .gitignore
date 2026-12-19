@@ -1,0 +1,9 @@
+# настройки и секреты — только на компьютере сборщика
+collector/config.json
+secrets/
+collector/logs/
+*.tmp
+export/
+
+# локальные настройки Claude (пути на этом компьютере)
+.claude/

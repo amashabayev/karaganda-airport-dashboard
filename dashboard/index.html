@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Аэропорт Караганда · коммерческая сводка</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="kg" id="app">
+  <header>
+    <h1 class="kg-title">Аэропорт Караганда</h1>
+    <p class="kg-sub" id="subtitle">Коммерческая сводка</p>
+    <span class="kg-badge" id="demo-badge" hidden>Демо-данные: цифры условные, для оценки макета</span>
+    <p class="kg-lead" id="lead">Загрузка данных…</p>
+  </header>
+
+  <nav class="kg-tabs" role="tablist" aria-label="Разделы">
+    <button class="kg-tab" role="tab" aria-selected="true" aria-controls="day">Сутки</button>
+    <button class="kg-tab" role="tab" aria-selected="false" aria-controls="board">Табло</button>
+    <button class="kg-tab" role="tab" aria-selected="false" aria-controls="week">Неделя</button>
+    <button class="kg-tab" role="tab" aria-selected="false" aria-controls="finance">Финансы</button>
+  </nav>
+
+  <!-- СУТКИ -->
+  <section class="kg-sec" id="day" role="tabpanel">
+    <div class="kg-grid">
+      <div class="kg-card"><h3>Рейсов за сутки</h3><span class="kg-num" id="d-flights">—</span>
+        <div class="kg-note">пасс. <span id="d-flights-pax">—</span> · груз. <span id="d-flights-cargo">—</span></div>
+        <div class="kg-note"><span class="kg-chg" id="d-flights-chg">—</span> к прошлой неделе</div></div>
+      <div class="kg-card"><h3>Пассажиров</h3><span class="kg-num" id="d-pax">—</span>
+        <div class="kg-note">прилёт <span id="d-pax-arr">—</span> · вылет <span id="d-pax-dep">—</span></div>
+        <div class="kg-note"><span class="kg-chg" id="d-pax-chg">—</span> к прошлой неделе</div></div>
+      <div class="kg-card"><h3>Груз, тонн</h3><span class="kg-num" id="d-cargo">—</span>
+        <div class="kg-note">прилёт <span id="d-cargo-arr">—</span> · вылет <span id="d-cargo-dep">—</span></div>
+        <div class="kg-note"><span class="kg-chg" id="d-cargo-chg">—</span> к прошлой неделе</div></div>
+      <div class="kg-card"><h3>Пассажиров за 7 дней</h3><span class="kg-num" id="d-pax7">—</span>
+        <div class="kg-note">груз <span id="d-cargo7">—</span> т</div>
+        <div class="kg-note"><span class="kg-chg" id="d-pax7-chg">—</span> к предыдущим 7 дням</div></div>
+    </div>
+    <h2 class="kg-h2">Пассажиры по дням, последние 4 недели</h2>
+    <div class="kg-card">
+      <div class="kg-legend"><span><i class="kg-sw a"></i>Прилёт</span><span><i class="kg-sw b"></i>Вылет</span></div>
+      <div class="kg-chart" id="chart-pax"></div>
+    </div>
+    <h2 class="kg-h2">Груз по дням, тонн</h2>
+    <div class="kg-card">
+      <div class="kg-legend"><span><i class="kg-sw a"></i>Прилёт</span><span><i class="kg-sw b"></i>Вылет</span></div>
+      <div class="kg-chart" id="chart-cargo"></div>
+    </div>
+  </section>
+
+  <!-- ТАБЛО -->
+  <section class="kg-sec" id="board" role="tabpanel" hidden>
+    <div class="kg-grid">
+      <div class="kg-card"><h3>Рейсов сегодня</h3><span class="kg-num" id="b-total">—</span>
+        <div class="kg-note">выполнено <span id="b-done">—</span> · задержано <span id="b-delayed">—</span></div></div>
+      <div class="kg-card"><h3>Пассажиров по плану</h3><span class="kg-num" id="b-pax">—</span>
+        <div class="kg-note">груз <span id="b-cargo">—</span> т</div></div>
+    </div>
+    <div class="kg-chips" id="board-filter" role="group" aria-label="Фильтр рейсов">
+      <button class="kg-chip" aria-pressed="true" data-f="all">Все</button>
+      <button class="kg-chip" aria-pressed="false" data-f="arr">Прилёт</button>
+      <button class="kg-chip" aria-pressed="false" data-f="dep">Вылет</button>
+      <button class="kg-chip" aria-pressed="false" data-f="cargo">Грузовые</button>
+    </div>
+    <div class="kg-card"><div class="kg-tw">
+      <table class="kg-table">
+        <thead><tr><th>Время</th><th>Рейс</th><th>Маршрут</th><th class="r">Пасс. / груз</th><th>Статус</th></tr></thead>
+        <tbody id="board-rows"></tbody>
+      </table>
+    </div></div>
+  </section>
+
+  <!-- НЕДЕЛЯ -->
+  <section class="kg-sec" id="week" role="tabpanel" hidden>
+    <div class="kg-grid kg-grid-3">
+      <div class="kg-card"><h3>Рейсов за 7 дней</h3><span class="kg-num" id="w-flights">—</span>
+        <div class="kg-note">пасс. <span id="w-flights-pax">—</span> · груз. <span id="w-flights-cargo">—</span></div></div>
+      <div class="kg-card"><h3>Ожидается пассажиров</h3><span class="kg-num" id="w-pax">—</span></div>
+      <div class="kg-card"><h3>Ожидается груза, т</h3><span class="kg-num" id="w-cargo">—</span></div>
+    </div>
+    <h2 class="kg-h2">Рейсы по дням</h2>
+    <div class="kg-card">
+      <div class="kg-legend"><span><i class="kg-sw a"></i>Пассажирские</span><span><i class="kg-sw b"></i>Грузовые</span></div>
+      <div class="kg-chart" id="chart-week"></div>
+    </div>
+    <h2 class="kg-h2">Расписание дня</h2>
+    <div class="kg-chips" id="week-days" role="group" aria-label="День недели"></div>
+    <div class="kg-card"><div class="kg-tw">
+      <table class="kg-table">
+        <thead><tr><th>Время</th><th>Рейс</th><th>Маршрут / борт</th><th class="r">Пасс. / груз</th></tr></thead>
+        <tbody id="week-rows"></tbody>
+      </table>
+    </div></div>
+  </section>
+
+  <!-- ФИНАНСЫ -->
+  <section class="kg-sec" id="finance" role="tabpanel" hidden>
+    <p class="kg-note">Все суммы в млн тенге. Год = факт + прогноз.</p>
+    <div class="kg-grid">
+      <div class="kg-card"><h3 id="f-year-label">Выручка за год</h3><span class="kg-num" id="f-rev">—</span>
+        <div class="kg-note">факт <span id="f-rev-fact">—</span> · прогноз <span id="f-rev-fc">—</span></div></div>
+      <div class="kg-card"><h3>Расходы за год</h3><span class="kg-num" id="f-exp">—</span></div>
+      <div class="kg-card"><h3>Прибыль за год</h3><span class="kg-num" id="f-profit">—</span>
+        <div class="kg-note">рентабельность <span id="f-margin">—</span></div></div>
+      <div class="kg-card"><h3 id="f-q-label">Прибыль, следующий квартал</h3><span class="kg-num" id="f-q">—</span>
+        <div class="kg-note">прогноз</div></div>
+    </div>
+    <h2 class="kg-h2">Выручка и расходы по месяцам</h2>
+    <div class="kg-card">
+      <div class="kg-legend"><span><i class="kg-sw a"></i>Выручка</span><span><i class="kg-sw b"></i>Расходы</span><span><i class="kg-sw f"></i>Прогноз (бледнее)</span></div>
+      <div class="kg-chart" id="chart-fin"></div>
+    </div>
+    <h2 class="kg-h2" id="f-struct-title">Структура выручки, прогноз</h2>
+    <div class="kg-card"><div class="kg-bars" id="f-struct"></div></div>
+    <h2 class="kg-h2">Прогноз на 7 месяцев</h2>
+    <div class="kg-card"><div class="kg-tw">
+      <table class="kg-table">
+        <thead><tr><th>Месяц</th><th class="r">Выручка</th><th class="r">Расходы</th><th class="r">Прибыль</th></tr></thead>
+        <tbody id="fin-rows"></tbody>
+      </table>
+    </div></div>
+  </section>
+
+  <footer class="kg-foot">
+    <details>
+      <summary>Источники и время обновления</summary>
+      <ul id="sources"></ul>
+    </details>
+  </footer>
+</div>
+<div class="kg-tip" id="tip" hidden></div>
+
+<!-- data.js создаётся сборщиком (collector/update-dashboard.ps1) -->
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

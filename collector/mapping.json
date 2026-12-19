@@ -1,0 +1,25 @@
+{
+  "//": "Сопоставление статей 1С с разделами дашборда. Категории: rev_aero, rev_cargo, rev_nonaero, expenses, ignore. Суммы в источнике — тенге (amountUnit: tenge) или млн тенге (mln).",
+  "amountUnit": "tenge",
+  "articles": {
+    "Аэропортовый сбор (взлёт-посадка)": "rev_aero",
+    "Сбор за обслуживание пассажиров": "rev_aero",
+    "Обработка грузов и почты": "rev_cargo",
+    "Аренда помещений": "rev_nonaero",
+    "Парковка": "rev_nonaero",
+    "Реклама": "rev_nonaero",
+    "VIP-зал": "rev_nonaero",
+    "Оплата труда": "expenses",
+    "Налоги и отчисления с ФОТ": "expenses",
+    "Коммунальные услуги": "expenses",
+    "Материалы и ГСМ": "expenses",
+    "Амортизация": "expenses",
+    "Ремонт и обслуживание": "expenses"
+  },
+  "patterns": [
+    { "match": "(?i)сбор|взлёт|взлет|посадк|авиационн", "category": "rev_aero" },
+    { "match": "(?i)груз|почт|склад", "category": "rev_cargo" },
+    { "match": "(?i)аренд|парков|реклам|торгов|vip|бизнес-зал", "category": "rev_nonaero" },
+    { "match": "(?i)расход|затрат|оплата труда|зарплат|налог|амортиз|ремонт|коммун|материал|гсм", "category": "expenses" }
+  ]
+}
